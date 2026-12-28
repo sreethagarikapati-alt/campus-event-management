@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | College Event Management</title>
+<style>
+:root{--navy:#172554;--blue:#3157d5;--sky:#eaf0ff;--ink:#182238;--muted:#68738a;--bg:#f6f8fc;--white:#fff;--line:#e5e9f2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.5px}.brand span{color:var(--blue)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{color:#4b5870;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--blue)}
+.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.light{background:#edf1ff;color:var(--blue)}.btn.small{padding:9px 12px;font-size:13px}
+main{max-width:1120px;margin:auto;padding:26px 22px 60px}
+.hero{background:linear-gradient(120deg,#172554,#3157d5 70%,#6684ee);border-radius:22px;color:white;padding:42px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:800;color:#cbd7ff}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.hero p{color:#e0e7ff;line-height:1.6;max-width:560px}.hero-art{font-size:105px;text-align:center;filter:drop-shadow(0 12px 18px #101b4b66)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero .btn{background:#fff;color:var(--navy)}.hero .btn.light{background:#ffffff20;color:white;border:1px solid #ffffff55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0 30px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.stat strong{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 15px}.section-head h2{margin:0;font-size:24px;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:white;color:#58647b;border-radius:30px;padding:8px 13px;cursor:pointer;font-size:12px;font-weight:700}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.event{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #1c2a4a08}.event-banner{height:132px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#dbeafe,#e9e7ff)}.event:nth-child(3n+2) .event-banner{background:linear-gradient(135deg,#ffe9d7,#ffe2ee)}.event:nth-child(3n) .event-banner{background:linear-gradient(135deg,#d9f7e9,#dcecff)}
+.event-body{padding:16px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:800;color:var(--blue)}.event h3{font-size:17px;margin:8px 0}.event p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0}.meta{font-size:12px;color:#4d5a72;margin:11px 0;line-height:1.7}.event-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.event-foot small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:28px}.panel h2{margin:0 0 6px;color:var(--navy);font-size:21px}.panel .sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.reg-list{display:grid;gap:10px}.reg-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:12px;border-radius:11px}.reg-row strong{font-size:13px}.reg-row small{display:block;color:var(--muted);margin-top:4px}.empty{color:var(--muted);font-size:13px;padding:14px;background:#f8faff;border-radius:10px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#46536b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce2ee;border-radius:9px;padding:11px;font:inherit;font-size:13px;background:white}.field textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}
+footer{background:#172554;color:#dce5ff;padding:24px;text-align:center;font-size:12px}footer strong{color:white}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10182dcc;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:16px;padding:22px;width:min(470px,100%);max-height:90vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0;color:var(--navy)}.close{border:0;background:#eef1f8;border-radius:8px;padding:7px 10px;cursor:pointer}.modal form{display:grid;gap:12px;margin-top:18px}.notice{display:none;padding:10px;border-radius:9px;background:#e8f7f0;color:#126846;font-size:13px;margin-top:10px}.notice.show{display:block}
+@media(max-width:800px){.events{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:30px}.hero-art{display:none}}
+@media(max-width:560px){.nav{align-items:flex-start}.nav nav{gap:10px;justify-content:flex-end}nav a{font-size:12px}.nav .btn{display:none}main{padding:18px 14px 40px}.hero{padding:26px 21px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.events{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.admin-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.reg-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="brand">Campus<span>Connect</span></div>
+  <nav><a href="#home">Home</a><a href="#events">Events</a><a href="#registrations">My Registrations</a><a href="#admin">Admin</a></nav>
+  <a class="btn small" href="#events">Explore events</a>
+ </div>
+</header>
+<main>
+ <section class="hero" id="home">
+  <div><div class="eyebrow">Your campus. Your community.</div><h1>Make every campus moment count.</h1><p>Discover events, connect with your campus community and register for experiences that inspire you.</p>
+   <div class="hero-actions"><a class="btn" href="#events">Explore events →</a><a class="btn light" href="#admin">Manage events</a></div>
+  </div><div class="hero-art" aria-hidden="true">🎓🎉</div>
+ </section>
+ <section class="stats">
+  <div class="stat"><strong id="eventCount">6</strong><span>Listed events</span></div>
+  <div class="stat"><strong id="registrationCount">0</strong><span>Your registrations</span></div>
+  <div class="stat"><strong>4</strong><span>Event categories</span></div>
+ </section>
+ <section id="events">
+  <div class="section-head"><div><h2>Discover events</h2><p>Find something exciting happening on campus.</p></div></div>
+  <div class="filters" id="filters">
+   <button class="chip active" data-category="All">All events</button><button class="chip" data-category="Technical">Technical</button><button class="chip" data-category="Cultural">Cultural</button><button class="chip" data-category="Sports">Sports</button><button class="chip" data-category="Workshop">Workshop</button>
+  </div>
+  <div class="events" id="eventGrid"></div>
+ </section>
+ <section class="panel" id="registrations">
+  <h2>My registrations</h2><p class="sub">Events you have registered for on this device.</p>
+  <div class="reg-list" id="registrationList"><div class="empty">You have not registered for any events yet. Explore the events above to get started.</div></div>
+ </section>
+ <section class="panel" id="admin">
+  <h2>Admin – add an event</h2><p class="sub">Demo admin area: add an event to the list. This prototype does not use an admin password or online database.</p>
+  <form id="eventForm" class="admin-grid">
+   <div class="field"><label for="eventTitle">Event name *</label><input id="eventTitle" required maxlength="65" placeholder="e.g. Tech Fest 2027"></div>
+   <div class="field"><label for="eventCategory">Category *</label><select id="eventCategory"><option>Technical</option><option>Cultural</option><option>Sports</option><option>Workshop</option></select></div>
+   <div class="field"><label for="eventDate">Date *</label><input id="eventDate" type="date" required></div>
+   <div class="field"><label for="eventVenue">Venue *</label><input id="eventVenue" required placeholder="e.g. Main Auditorium"></div>
+   <div class="field full"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="220" placeholder="Tell students what the event is about..."></textarea></div>
+   <div class="field full"><button class="btn" type="submit">+ Add event</button><div class="notice" id="adminNotice">Event added successfully.</div></div>
+  </form>
+ </section>
+ <section class="panel" id="contact"><h2>Stay connected</h2><p class="sub">For event questions, contact your college event coordination team or student council.</p><p style="font-size:13px;color:#4d5a72">✉️ events@yourcollege.edu &nbsp; · &nbsp; 📍 College Campus</p></section>
+</main>
+<footer><strong>CampusConnect</strong> · College Event Management System<br><br>Student project demo · Replace sample details with your college information.</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+ <div class="modal">
+  <div class="modal-top"><h2>Event registration</h2><button class="close" id="closeModal" type="button">✕</button></div>
+  <p class="sub" id="modalEventName"></p>
+  <form id="registrationForm">
+   <input type="hidden" id="selectedEvent">
+   <div class="field"><label for="studentName">Student name *</label><input id="studentName" required maxlength="70" placeholder="Enter your name"></div>
+   <div class="field"><label for="studentEmail">Email address *</label><input id="studentEmail" type="email" required placeholder="name@example.com"></div>
+   <div class="field"><label for="studentId">College ID / Roll number *</label><input id="studentId" required maxlength="30" placeholder="Enter your college ID"></div>
+   <button class="btn" type="submit">Confirm registration</button>
+   <div class="notice" id="registrationNotice"></div>
+  </form>
+ </div>
+</div>
+<script>
+const starterEvents=[
+{id:1,title:"CodeSprint Hackathon",category:"Technical",date:"2027-01-18",venue:"Innovation Lab",description:"Team up, build creative solutions and present your ideas in this campus hackathon.",emoji:"💻"},
+{id:2,title:"Cultural Fest – Utsav",category:"Cultural",date:"2027-01-24",venue:"Open-Air Stage",description:"Celebrate campus talent with music, dance, art and performances.",emoji:"🎭"},
+{id:3,title:"Inter-College Sports Meet",category:"Sports",date:"2027-02-02",venue:"College Sports Ground",description:"Join fellow students for a day of friendly competition and teamwork.",emoji:"🏆"},
+{id:4,title:"Web Development Workshop",category:"Workshop",date:"2027-02-10",venue:"Computer Lab 2",description:"Learn the foundations of building responsive websites with hands-on activities.",emoji:"🌐"},
+{id:5,title:"Robotics Showcase",category:"Technical",date:"2027-02-16",venue:"Project Exhibition Hall",description:"Explore student-built robots, prototypes and engineering ideas.",emoji:"🤖"},
+{id:6,title:"Photography Day",category:"Cultural",date:"2027-02-22",venue:"Central Courtyard",description:"A creative campus photo walk and student photography exhibition.",emoji:"📸"}
+];
+let events=JSON.parse(localStorage.getItem("cc_events")||"null")||starterEvents;
+let registrations=JSON.parse(localStorage.getItem("cc_regs")||"[]");
+let activeCategory="All";
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem("cc_events",JSON.stringify(events));localStorage.setItem("cc_regs",JSON.stringify(registrations));};
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function renderEvents(){
+ const shown=events.filter(e=>activeCategory==="All"||e.category===activeCategory);
+ $("eventGrid").innerHTML=shown.length?shown.map(e=>`<article class="event"><div class="event-banner">${e.emoji||"🎉"}</div><div class="event-body"><div class="tag">${e.category}</div><h3>${escapeHTML(e.title)}</h3><p>${escapeHTML(e.description||"Join us for this exciting campus event.")}</p><div class="meta">📅 ${fmt(e.date)}<br>📍 ${escapeHTML(e.venue)}</div><div class="event-foot"><small>${registrations.some(r=>r.eventId===e.id)?"Registered ✓":"Open for registration"}</small><button class="btn small" onclick="openRegistration(${e.id})">${registrations.some(r=>r.eventId===e.id)?"View":"Register"}</button></div></div></article>`).join(""):'<div class="empty">No events in this category yet.</div>';
+ $("eventCount").textContent=events.length;$("registrationCount").textContent=registrations.length;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderRegistrations(){
+ $("registrationList").innerHTML=registrations.length?registrations.map(r=>`<div class="reg-row"><div><strong>${escapeHTML(r.eventTitle)}</strong><small>${escapeHTML(r.name)} · ${escapeHTML(r.email)} · ${escapeHTML(r.studentId)}</small></div><small>${fmt(r.date)}</small></div>`).join(""):'<div class="empty">You have not registered for any events yet. Explore the events above to get started.</div>';
+ $("registrationCount").textContent=registrations.length;
+}
+function openRegistration(id){
+ const e=events.find(x=>x.id===id);if(!e)return;
+ const existing=registrations.find(r=>r.eventId===id);
+ if(existing){alert("You are already registered for this event.");return;}
+ $("selectedEvent").value=id;$("modalEventName").textContent=e.title+" · "+fmt(e.date);
+ $("registrationNotice").classList.remove("show");$("modalBackdrop").classList.add("show");
+}
+$("closeModal").onclick=()=>$("modalBackdrop").classList.remove("show");
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))$("modalBackdrop").classList.remove("show")});
+$("registrationForm").addEventListener("submit",e=>{
+ e.preventDefault();const event=events.find(x=>x.id===Number($("selectedEvent").value));if(!event)return;
+ if(registrations.some(r=>r.eventId===event.id)){alert("You are already registered for this event.");return;}
+ registrations.push({eventId:event.id,eventTitle:event.title,name:$("studentName").value.trim(),email:$("studentEmail").value.trim(),studentId:$("studentId").value.trim(),date:event.date});
+ save();renderEvents();renderRegistrations();$("registrationNotice").textContent="Registration saved on this device!";$("registrationNotice").classList.add("show");
+ setTimeout(()=>$("modalBackdrop").classList.remove("show"),1000);$("registrationForm").reset();
+});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderEvents();});
+$("eventForm").addEventListener("submit",e=>{
+ e.preventDefault();const title=$("eventTitle").value.trim(),date=$("eventDate").value,venue=$("eventVenue").value.trim();
+ if(!title||!date||!venue)return;
+ events.push({id:Date.now(),title,category:$("eventCategory").value,date,venue,description:$("eventDescription").value.trim(),emoji:{"Technical":"💻","Cultural":"🎭","Sports":"🏆","Workshop":"🛠️"}[$("eventCategory").value]});
+ save();renderEvents();$("eventForm").reset();$("adminNotice").classList.add("show");setTimeout(()=>$("adminNotice").classList.remove("show"),2500);
+});
+renderEvents();renderRegistrations();
+</script>
+</body>
+</html>
